@@ -53,7 +53,7 @@ public class SlowNotificationListener extends NotificationListenerService {
                 prefs(this).edit().putString("queue", q.toString()).apply();
             }
             String all = title + " " + text + " " + big;
-            if (looksLikePayment(all) && !isRecurring(all)) remind();
+            if (looksLikePayment(all) && !isTopUp(all) && !isRecurring(all)) remind();
         } catch (Exception e) { /* una notifica illeggibile non deve fermare il servizio */ }
     }
 
@@ -61,6 +61,9 @@ public class SlowNotificationListener extends NotificationListenerService {
 
     // Solo per decidere se avvisare: la lettura vera la fa l'app.
     private static boolean looksLikePayment(String s) { return s.matches("(?is).*(€|eur|euro)\\s?.*") && s.matches("(?is).*\\d+[.,]\\d{2}.*"); }
+
+    // Ricarica del saldo (Satispay e simili): non è una spesa. Le ricariche telefoniche sì.
+    private static boolean isTopUp(String s) { return s.matches("(?is).*(ricaric(?!a\\s+(telefonic|cellular|sim|del (telefono|cellulare)))|top[\\s-]?up|budget satispay).*"); }
 
     // Un importo uguale (±2%) a un pagamento ricorrente: niente avviso, lo gestisce l'app.
     private boolean isRecurring(String s) {

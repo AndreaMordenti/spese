@@ -43,8 +43,11 @@ public class SlowWidgetPlugin extends Plugin {
     @PluginMethod
     public void driveToken(PluginCall call) {
         boolean interactive = Boolean.TRUE.equals(call.getBoolean("interactive", false));
-        AuthorizationRequest req = AuthorizationRequest.builder()
-            .setRequestedScopes(Collections.singletonList(new Scope("https://www.googleapis.com/auth/drive.appdata"))).build();
+        // Di base solo la cartella privata dell'app; Brain chiede anche drive.file (solo i file creati da Slow).
+        java.util.List<Scope> scopes = new java.util.ArrayList<>();
+        try { JSArray a = call.getArray("scopes"); if (a != null) for (int i = 0; i < a.length(); i++) scopes.add(new Scope(a.getString(i))); } catch (Exception ignored) {}
+        if (scopes.isEmpty()) scopes.add(new Scope("https://www.googleapis.com/auth/drive.appdata"));
+        AuthorizationRequest req = AuthorizationRequest.builder().setRequestedScopes(scopes).build();
         Identity.getAuthorizationClient(getActivity()).authorize(req)
             .addOnSuccessListener(res -> {
                 if (!res.hasResolution()) { resolveToken(call, res); return; }

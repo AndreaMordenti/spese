@@ -42,6 +42,8 @@ const I = {
   dumbbell: '<path d="M6 5v14"/><path d="M18 5v14"/><path d="M3 8v8"/><path d="M21 8v8"/><path d="M6 12h12"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   run: '<circle cx="14" cy="4" r="2"/><path d="m8 21 3-6 3 2 2 4"/><path d="m6 12 4-3 3 1 3 3 3-1"/><path d="m11 9-1 5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
+  brain: '<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="18" r="2"/><path d="m6.5 7.5 3.6 3M17.5 7.5l-3.6 3M7.2 17.5l3.2-3.6M16.5 16.6l-2.7-2.8"/>',
   pen: '<path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/>',
   plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
@@ -199,14 +201,14 @@ function render(name, args) {
   const app = $('#app');
   const views = VIEWS;
   document.body.classList.toggle('modal', name === 'aggiungi');
-  const cols = ['home', 'analisi', 'portafoglio', 'diario', 'impostazioni', 'allenamento'].includes(name) ? ' desk-cols' : '';
+  const cols = ['home', 'analisi', 'portafoglio', 'diario', 'impostazioni', 'allenamento', 'brain'].includes(name) ? ' desk-cols' : '';
   app.innerHTML = (DEMO ? `<button class="demo-bar" onclick="go('#impostazioni')">Demo · dati di esempio, non salvati</button>` : '') + `<section class="screen active${cols}" data-view="${name}">${views[name](args)}</section>`;
   renderNav(name === 'analisi' ? 'home' : name);
   if (views[name].after) views[name].after(args);
 }
 const gearBtn = () => `<button class="chip" onclick="go('#impostazioni')" aria-label="Impostazioni">${svg('gear', 18)}</button>`;
 function renderNav(active) {
-  const items = [['home', 'Spese', 'home'], ['diario', 'Diario', 'diary'], ['aggiungi', '', 'plus'], ['portafoglio', 'Portafoglio', 'trend'], ['allenamento', 'Allenamento', 'dumbbell']];
+  const items = [['home', 'Spese', 'home'], ['diario', 'Diario', 'diary'], ['aggiungi', '', 'plus'], ['portafoglio', 'Portafoglio', 'trend'], ['brain', 'Brain', 'brain']];
   // Su computer la stessa barra diventa una colonna laterale: marchio in alto e Impostazioni in fondo (solo desktop).
   $('#nav').innerHTML = `<div class="brand desk-only"><img src="icon-192.png" alt="">Slow</div>` + items.map(([r, label, ic]) => r === 'aggiungi'
     ? `<a href="#aggiungi" class="fab" aria-label="Aggiungi spesa">${svg('plus', 28, 3)}<span class="fab-label">Nuovo movimento</span></a>`
@@ -268,6 +270,7 @@ function viewHome() {
       </div>` : ''}
     </div>
     ${Drive.state === 'login' || (Drive.state === 'err' && S.meta.dirty) ? `<button class="empty" style="color:var(--warn);border-color:var(--warn);padding:12px" onclick="Drive.sync(true)">${svg('cloud', 16)} Modifiche non ancora su Drive: tocca per salvarle</button>` : ''}
+    ${typeof weekHomeRow === 'function' ? weekHomeRow() : ''}
     ${typeof inboxHomeBlock === 'function' ? inboxHomeBlock() : ''}
     <div class="home-mini">
       <a href="#analisi" class="col" style="gap:4px"><span class="small muted">Entrate / spese</span><span class="num" style="font-weight:700">${fmtInt(income)} / ${fmtInt(total)}</span><span class="small" style="color:${income >= total ? 'var(--accent)' : 'var(--warn)'}">${income ? (income >= total ? `risparmi il ${Math.round((income - total) / income * 100)}%` : `${fmtMoney(total - income)} sopra le entrate`) : 'nessuna entrata'}</span></a>
@@ -407,7 +410,6 @@ function catPickerBody() {
 }
 function viewAggiungi(args) {
   if (!draft || (draft.id && args[0] !== 'edit')) draft = newDraft();
-  const [int, dec = '00'] = draft.amountStr.split(',');
   const all = topCats(draft.type), sel = all.find(c => c.id === draft.cat);
   let quick = all.slice(0, 8); if (sel && !quick.includes(sel)) quick = [sel, ...quick.slice(0, 7)];
   return `
@@ -417,7 +419,7 @@ function viewAggiungi(args) {
       ${draft.id ? `<button class="chip" style="color:var(--danger)" onclick="deleteExpense('${draft.id}')" aria-label="Elimina movimento">${svg('trash', 18)}</button>`
         : `<button class="chip" style="color:var(--accent)" onclick="go('#scan')" aria-label="Scansiona scontrino">${svg('scan', 18)}</button>`}
     </div>
-    <div class="amount-input num"><span class="cur">€</span><span class="big">${fmtInt(int || 0)}</span><span class="cents">,${(dec + '00').slice(0, 2)}</span></div>
+    <div class="col" style="gap:0;align-items:center">${amountHTML(draft.amountStr)}</div>
     <div class="row" style="gap:8px;justify-content:center">
       ${S.accounts.length ? `<select class="mini" onchange="draft.account=this.value" aria-label="Conto">${S.accounts.map(a => `<option ${a === draft.account ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>` : ''}
       <input class="mini" type="date" value="${draft.date}" onchange="draft.date=this.value" aria-label="Data">
@@ -435,26 +437,48 @@ function viewAggiungi(args) {
     ${typeof receiptTagRow === 'function' ? receiptTagRow() : ''}
     <div class="add-bottom">
       <div class="keypad">
-        ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="key('${n}')">${n}</button>`).join('')}
-        <button onclick="key(',')">,</button><button onclick="key('0')">0</button><button onclick="key('del')" aria-label="Cancella">${svg('del', 26)}</button>
+        ${[[1, 2, 3, '+'], [4, 5, 6, '−'], [7, 8, 9, '×'], [',', 0, 'del', '÷']].flat().map(k => k === 'del' ? `<button onclick="key('del')" aria-label="Cancella">${svg('del', 26)}</button>`
+          : `<button ${OPS.includes(k) ? 'class="op" ' : ''}onclick="key('${k}')">${k}</button>`).join('')}
       </div>
       <button class="btn primary" onclick="saveDraft()">${svg('check', 20, 3)} ${draft.id ? 'Salva modifiche' : 'Salva'}</button>
     </div>`;
 }
+// Importo come piccola espressione: "45+12,50−3". Il risultato è quello che viene salvato.
+const OPS = ['+', '−', '×', '÷'];
+function evalAmount(str) {
+  const t = String(str).replace(/[+−×÷,]+$/, '').match(/[+−×÷]|[\d,]+/g) || ['0'];
+  const num = x => parseFloat(x.replace(',', '.')) || 0;
+  let total = 0, term = num(t[0]), sign = 1;
+  for (let i = 1; i < t.length; i += 2) {
+    const op = t[i], v = num(t[i + 1] || '0');
+    if (op === '×') term *= v; else if (op === '÷') term = v ? term / v : term;
+    else { total += sign * term; sign = op === '+' ? 1 : -1; term = v; }
+  }
+  return Math.round((total + sign * term) * 100) / 100;
+}
+function amountHTML(str) {
+  const v = evalAmount(str), expr = /[+−×÷]/.test(str), [int, dec] = Math.abs(v).toFixed(2).split('.');
+  const parts = !expr ? (str.split(',').concat('00')) : [int, dec];
+  return `<div class="amount-expr num small muted" ${expr ? '' : 'hidden'}>${esc(str.replace(/([+−×÷])/g, ' $1 '))}</div>
+    <div class="amount-input num"><span class="cur">${v < 0 ? '−' : ''}€</span><span class="big">${fmtInt(parts[0] || 0)}</span><span class="cents">,${(parts[1] + '00').slice(0, 2)}</span></div>`;
+}
 function key(k) {
   if (navigator.vibrate) navigator.vibrate(8);
   let s = draft.amountStr;
+  const last = s.split(/[+−×÷]/).pop(), endsOp = OPS.includes(s.slice(-1));
   if (k === 'del') s = s.length > 1 ? s.slice(0, -1) : '0';
-  else if (k === ',') { if (!s.includes(',')) s += ','; }
-  else { if (s.includes(',') && s.split(',')[1].length >= 2) return; s = s === '0' ? k : s + k; if (s.replace(',', '').length > 9) return; }
+  else if (OPS.includes(k)) { if (s === '0') return; s = (endsOp || s.endsWith(',') ? s.slice(0, -1) : s) + k; }
+  else if (k === ',') { if (last.includes(',')) return; s += last === '' ? '0,' : ','; }
+  else {
+    if (last.includes(',') && last.split(',')[1].length >= 2) return;
+    if (last.replace(',', '').length >= 9 || s.length >= 40) return;
+    s = last === '0' ? s.slice(0, -1) + k : s + k;
+  }
   draft.amountStr = s;
-  const [int, dec = '00'] = s.split(',');
-  const big = $('.amount-input .big'), cents = $('.amount-input .cents');
-  if (big) big.textContent = fmtInt(int || 0);
-  if (cents) cents.textContent = ',' + (dec + '00').slice(0, 2);
+  const box = $('.amount-input'); if (box) box.parentElement.innerHTML = amountHTML(s);
 }
 function saveDraft() {
-  const amount = parseFloat(draft.amountStr.replace(',', '.'));
+  const amount = evalAmount(draft.amountStr);
   if (!amount || amount <= 0) return toast('Inserisci un importo');
   if (!draft.cat) return toast('Scegli una categoria');
   const now = Date.now();
@@ -645,7 +669,7 @@ function viewDiario() {
   return `
     <div class="row between">
       <div class="col" style="gap:2px"><span class="title">Diario</span><span class="small muted">${fmtLong(diaryDate, { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>
-      <div class="row" style="gap:8px"><button class="chip" style="color:var(--accent)" onclick="editHabit()">${svg('plus', 16, 2.5)} Attività</button>${gearBtn()}</div>
+      <div class="row" style="gap:8px"><button class="chip" onclick="go('#settimana')" aria-label="La tua settimana">${svg('chart', 18)}</button><button class="chip" style="color:var(--accent)" onclick="editHabit()">${svg('plus', 16, 2.5)} Attività</button>${gearBtn()}</div>
     </div>
     <div class="row between">
       <button class="chip" onclick="diaryDate=addDays(diaryDate,-7);route()" aria-label="Settimana precedente">${svg('back', 14, 2.5)}</button>
@@ -956,6 +980,7 @@ function det(id, title, body, dflt = false) {
 // ---------- Novità (note di rilascio) ----------
 // Da aggiornare a ogni rilascio: la prima voce è la più recente.
 const RELEASES = [
+  ['2026-11-25', ['Brain al posto di Allenamento nella barra: scrivi o detta un pensiero e finisce nell\'inbox del vault Obsidian su Google Drive (Allenamento resta dal Diario)', 'Le ricariche di Satispay non finiscono più tra i pagamenti da confermare', 'Tastiera dell\'importo con + − × ÷: per esempio 45 − 12,50, si salva il risultato', 'La tua settimana: spese, budget, palestra, telefono e diario rispetto al solito, con la cosa cambiata di più (domenica sera in Panoramica e dal Diario)', 'Tolto il promemoria serale del Diario']],
   ['2026-11-11', ['Spese e Analisi nella stessa scheda: Panoramica e Analisi con l\'interruttore in alto', 'Panoramica: confronto col mese prima, entrate/spese, tendenza, mappa "Dove vanno" da toccare, risparmio nel tempo; prossimi pagamenti a scomparsa', 'Analisi: calendario giorno per giorno; tolti donut, elenco per categoria e trend per gruppo', 'Allenamento: profilo, scheda con foto e indicazioni, seduta con carichi, sensazione e recupero, progressione automatica, pesate e controllo di fine blocco', 'Profilo allenamento: ripetizioni e recupero preferiti', 'Diario: dalla palestra si apre la seduta del giorno', 'Niente avviso per i pagamenti ricorrenti letti dalle notifiche', 'Widget con la nuova palette']],
   ['2026-10-31', ['Tema scuro con la stessa identità del chiaro (numeri con grazie, verde)', 'Portafoglio più semplice: analisi di rischio e geografia a barre, lista di ETF per bilanciare (tocca per il perché)', 'Quanto puoi investire: sempre su tutto lo storico, senza scegliere i mesi', 'Filtri e pulsanti non riportano più la pagina in alto', 'Spese prima nella barra; percentuali delle categorie spiegate']],
   ['2026-10-25', ['Diario → Telefono: tempo di schermo, sblocchi, app più usate e il test dell\'ora (nell\'app Android)', 'Consigli del portafoglio: ETF della categoria da justETF, tocca il nome per aprire la scheda', 'Portafoglio: consigli completi e quanto puoi investire, tutto in una pagina; Esplora tolta (resta l\'analisi dettagliata delle spese da Analisi)', 'Foto dello scontrino e tag su ogni spesa (salvate anche su Drive)', 'Portafoglio: grafico del valore con 1S · 1M · 3M · 1A · Max e rendimento del periodo', 'Consigli brevi: geografia e profilo di rischio (Prudente, Bilanciato, Dinamico, Aggressivo)', 'Analisi: prima i grafici, l\'elenco per categoria in fondo', 'Diario: curiosità sugli ultimi 12 mesi', 'Impostazioni riorganizzate in gruppi, con lo stato di ogni voce', 'Pagamenti da notifiche: non propone quelli già pianificati; categoria con ricerca', 'Diario: storico di una attività alla volta, con frequenza e curiosità']],

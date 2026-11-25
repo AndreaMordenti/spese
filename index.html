@@ -148,6 +148,16 @@
   :root[data-theme="minimal"] .cat-btn svg { display: none; }
   :root[data-theme="minimal"] .cat-btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .add-bottom .keypad { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .8fr); }
+  .keypad button.op { color: var(--accent); }
+  .brain-txt { width: 100%; min-height: 96px; resize: none; border: 0; border-radius: var(--r-m); background: var(--surface-2); color: var(--text); font: 16px/1.4 var(--font); padding: 14px; }
+  .brain-txt:focus { outline: 2px solid var(--accent); }
+  .brain-mic { width: 112px; height: 112px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .15s, box-shadow .15s; }
+  .brain-mic.rec { transform: scale(1.12); background: var(--warn); box-shadow: 0 0 0 14px color-mix(in srgb, var(--warn) 22%, transparent); }
+  .brain-timer { min-height: 34px; font: 400 28px var(--serif, 'Instrument Serif', serif); display: flex; align-items: center; }
+  .brain-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .amount-expr { min-height: 18px; letter-spacing: 0; }
+  .amount-expr[hidden] { display: block; visibility: hidden; }
   .keypad button { height: 60px; border-radius: var(--r-m); background: var(--surface); border: var(--card-border); font-family: var(--font-num); font-size: 26px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
   .keypad button svg { width: 26px; height: 26px; }
   :root[data-theme="minimal"] .keypad button { background: transparent; border: none; font-family: var(--font); font-weight: 400; font-size: 28px; }
@@ -362,6 +372,8 @@
 <script src="demo.js" defer></script>
 <script src="phone.js" defer></script>
 <script src="workout.js" defer></script>
+<script src="week.js" defer></script>
+<script src="brain.js" defer></script>
   <script src="receipts.js" defer></script>
 <script src="boot.js" defer></script>
 </body>

@@ -5,7 +5,7 @@ const Native = {
   on: !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()),
   plugin(name) { return this.on && window.Capacitor.Plugins ? window.Capacitor.Plugins[name] : null; },
 };
-const NOTIF_DEFAULTS = { planned: true, pac: true, balance: true, budget: true, diary: false, diaryTime: '21:00', weekly: true };
+const NOTIF_DEFAULTS = { planned: true, pac: true, balance: true, budget: true, weekly: true };
 const notifCfg = () => Object.assign({}, NOTIF_DEFAULTS, S.settings.notif || {});
 
 // ---------- Widget ----------
@@ -76,11 +76,7 @@ function buildNotifications() {
     const T = balanceData(), { lo, hi } = balTarget();
     if (T.tot && (T.eqPct < lo || T.eqPct > hi)) push(3000, `Bilanciamento: azionario al ${(T.eqPct * 100).toFixed(1).replace('.', ',')}%`, 'Domani c\'è il PAC: guarda come spostare il versamento per rientrare nella fascia.', at(addDays(pacDays[0], -1), '19:30'), '#portafoglio');
   }
-  if (c.diary && activeHabits().length) {
-    const doneToday = live(S.habitLogs).some(l => l.date === today);
-    for (let i = doneToday ? 1 : 0; i < 14; i++) push(4000 + i, 'Diario', 'Segna le attività di oggi.', at(addDays(today, i), c.diaryTime || '21:00'), '#diario');
-  }
-  if (c.weekly) { let d = today; for (let n = 0; n < 5; d = addDays(d, 1)) { if (new Date(d + 'T12:00:00').getDay() === 0) { push(5000 + n, 'La tua settimana', 'Guarda in Analisi com\'è andata: spese, tendenze e attività.', at(d, '19:00'), '#analisi'); n++; } } }
+  if (c.weekly) { let d = today; for (let n = 0; n < 5; d = addDays(d, 1)) { if (new Date(d + 'T12:00:00').getDay() === 0) { push(5000 + n, 'La tua settimana', 'Spese, palestra, telefono e attività: com\'è andata.', at(d, '19:00'), '#settimana'); n++; } } }
   return list;
 }
 // Budget: avviso immediato la prima volta che una categoria supera l'80% o il 100% nel mese.
@@ -172,8 +168,6 @@ function notifSettings() {
     ${row('balance', 'Il giorno prima del PAC, se il portafoglio è fuori fascia')}
     ${row('budget', 'Quando una categoria supera l\'80% o il 100% del budget')}
     ${row('weekly', 'Ogni domenica sera, il riepilogo della settimana')}
-    ${row('diary', 'Promemoria del Diario se non hai segnato attività')}
-    <div class="field"><label>Ora del promemoria del Diario</label><input type="time" value="${c.diaryTime}" onchange="setNotif('diaryTime',this.value)"></div>
     <button class="btn sm" onclick="testNotification()">Invia una notifica di prova</button>
     <span class="hint">Widget: tieni premuto su uno spazio vuoto della home del Pixel, scegli Widget e cerca Slow. Si aggiornano ogni volta che l'app salva dati.</span>`;
 }

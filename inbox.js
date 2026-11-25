@@ -11,6 +11,8 @@ const inboxPending = () => live(S.inbox || []).filter(x => x.status === 'pending
 // ---------- Lettura del testo ----------
 // Regole generiche per le frasi tipiche ("Hai pagato 4,50 € a Bar Centrale", "Pagamento di 12,00 EUR presso ESSELUNGA"…).
 const SECRET_RE = /\b(codice|otp|password|pin|passcode|cvv|cvc)\b/i;
+// Ricariche del saldo (Satispay e simili): sono soldi spostati, non spese. Le ricariche telefoniche invece sì.
+const TOPUP_RE = /ricaric(?!a\s+(?:telefonic|cellular|sim|del (?:telefono|cellulare)))|top[\s-]?up|budget satispay/i;
 const NOT_PAYMENT_RE = /(saldo disponibile|estratto conto|promo|offerta|sconto del|cashback disponibile|invita|accedi|nuovo dispositivo)/i;
 const INCOME_RE = /(hai ricevuto|ricevut[oi]|accredit|rimbors|bonifico in (arrivo|entrata)|in entrata|refund|received)/i;
 function parseAmount(s) {
@@ -31,7 +33,7 @@ function parseNotif(n) {
   const full = [n.title, n.text, n.sub].filter(Boolean).join(' · ');
   if (SECRET_RE.test(full)) return { secret: true };
   const amount = parseAmount(full);
-  if (!amount || NOT_PAYMENT_RE.test(full)) return null;
+  if (!amount || NOT_PAYMENT_RE.test(full) || TOPUP_RE.test(full)) return null;
   return { amount, merchant: parseMerchant(n, full), type: INCOME_RE.test(full) ? 'income' : 'expense' };
 }
 
