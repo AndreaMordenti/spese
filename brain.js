@@ -42,10 +42,12 @@ async function brainToken(interactive) {
   lsSet(BRAIN_TOK, { t, e: Date.now() + secs * 1000 });
   return t;
 }
+// Nell'app Android il fetch di Capacitor rovina i corpi binari (Blob vuoto, audio ricodificato): per Drive uso quello del browser.
+const brainFetch = (...a) => (window.CapacitorWebFetch || fetch)(...a);
 async function brainApi(tok, url, opt = {}) {
-  const res = await fetch(url, { ...opt, headers: { ...(opt.headers || {}), authorization: 'Bearer ' + tok } });
+  const res = await brainFetch(url, { ...opt, headers: { ...(opt.headers || {}), authorization: 'Bearer ' + tok } });
   if (res.status === 401 || res.status === 403) { localStorage.removeItem(BRAIN_TOK); const e = new Error('serve di nuovo l\'accesso a Google Drive'); e.login = true; throw e; }
-  if (!res.ok) throw new Error('Drive HTTP ' + res.status);
+  if (!res.ok) { const t = await res.text().catch(() => ''); console.warn('Brain Drive', res.status, t); throw new Error('Drive HTTP ' + res.status); }
   return res.json();
 }
 
