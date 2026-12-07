@@ -42,6 +42,7 @@ const I = {
   dumbbell: '<path d="M6 5v14"/><path d="M18 5v14"/><path d="M3 8v8"/><path d="M21 8v8"/><path d="M6 12h12"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   run: '<circle cx="14" cy="4" r="2"/><path d="m8 21 3-6 3 2 2 4"/><path d="m6 12 4-3 3 1 3 3 3-1"/><path d="m11 9-1 5"/>',
+  rec: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
   brain: '<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="18" r="2"/><path d="m6.5 7.5 3.6 3M17.5 7.5l-3.6 3M7.2 17.5l3.2-3.6M16.5 16.6l-2.7-2.8"/>',
   pen: '<path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/>',
@@ -831,13 +832,14 @@ function resizeImage(file, max, q) {
 // ---------- AI (provider OpenAI-compatibile o Anthropic) ----------
 const AI = {
   providers: {
-    groq: { label: 'Groq (gratuito)', endpoint: 'https://api.groq.com/openai/v1/chat/completions', model: 'meta-llama/llama-4-scout-17b-16e-instruct' },
+    groq: { label: 'Groq (gratuito)', endpoint: 'https://api.groq.com/openai/v1/chat/completions', model: 'qwen/qwen3.8-27b' }, // Llama 4 Scout tolto da Groq a dicembre 2026
     openrouter: { label: 'OpenRouter', endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: 'qwen/qwen2.5-vl-72b-instruct:free' },
     anthropic: { label: 'Anthropic (Claude)', endpoint: 'https://api.anthropic.com/v1/messages', model: 'claude-haiku-4-5-20251001' },
     custom: { label: 'Altro (OpenAI-compatibile)', endpoint: '', model: '' },
   },
   configured() { return !!S.settings.aiKey; },
-  cfg() { const p = this.providers[S.settings.aiProvider] || this.providers.custom; return { endpoint: S.settings.aiEndpoint || p.endpoint, model: S.settings.aiModel || p.model, key: S.settings.aiKey, kind: S.settings.aiProvider === 'anthropic' ? 'anthropic' : 'openai' }; },
+  cfg() { if (/llama-4-scout/.test(S.settings.aiModel || '')) S.settings.aiModel = '';
+    const p = this.providers[S.settings.aiProvider] || this.providers.custom; return { endpoint: S.settings.aiEndpoint || p.endpoint, model: S.settings.aiModel || p.model, key: S.settings.aiKey, kind: S.settings.aiProvider === 'anthropic' ? 'anthropic' : 'openai' }; },
   prompt() {
     const names = cats('expense').map(c => c.name).join(', ');
     return `Leggi questo scontrino italiano e rispondi SOLO con un oggetto JSON, senza testo prima o dopo, con queste chiavi:
@@ -853,7 +855,7 @@ const AI = {
       if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (await res.text()).slice(0, 200));
       const data = await res.json(); text = data.content.map(c => c.text || '').join('');
     } else {
-      const res = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + key }, body: JSON.stringify({ model, max_tokens: 400, temperature: 0, messages: [{ role: 'user', content: [{ type: 'text', text: this.prompt() }, { type: 'image_url', image_url: { url: dataUrl } }] }] }) });
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + key }, body: JSON.stringify({ model, max_tokens: /qwen3/.test(model) ? 1500 : 400, temperature: 0, ...(/groq\.com/.test(endpoint) && /qwen3/.test(model) ? { reasoning_format: 'hidden', response_format: { type: 'json_object' } } : {}), messages: [{ role: 'user', content: [{ type: 'text', text: this.prompt() }, { type: 'image_url', image_url: { url: dataUrl } }] }] }) });
       if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + (await res.text()).slice(0, 200));
       const data = await res.json(); text = data.choices?.[0]?.message?.content || '';
     }
@@ -980,6 +982,7 @@ function det(id, title, body, dflt = false) {
 // ---------- Novità (note di rilascio) ----------
 // Da aggiornare a ogni rilascio: la prima voce è la più recente.
 const RELEASES = [
+  ['2026-12-05', ['Brain: Registra per le registrazioni lunghe, con pausa e a schermo spento (notifica con Pausa e Ferma)', 'Brain: dopo la trascrizione arrivano titolo, riassunto, punti chiave, cose da fare, persone e temi, anche nella nota del vault', 'Brain: archivio per giorno con ricerca; tocca una nota per riascoltarla e leggerla', 'Brain: elimina una nota dal fondo della nota, anche dal vault (va nel cestino di Drive)', 'Lettura degli scontrini di nuovo attiva con Groq (nuovo modello)']],
   ['2026-11-25', ['Brain al posto di Allenamento nella barra: scrivi o detta un pensiero e finisce nell\'inbox del vault Obsidian su Google Drive (Allenamento resta dal Diario)', 'Le ricariche di Satispay non finiscono più tra i pagamenti da confermare', 'Tastiera dell\'importo con + − × ÷: per esempio 45 − 12,50, si salva il risultato', 'La tua settimana: spese, budget, palestra, telefono e diario rispetto al solito, con la cosa cambiata di più (domenica sera in Panoramica e dal Diario)', 'Tolto il promemoria serale del Diario']],
   ['2026-11-11', ['Spese e Analisi nella stessa scheda: Panoramica e Analisi con l\'interruttore in alto', 'Panoramica: confronto col mese prima, entrate/spese, tendenza, mappa "Dove vanno" da toccare, risparmio nel tempo; prossimi pagamenti a scomparsa', 'Analisi: calendario giorno per giorno; tolti donut, elenco per categoria e trend per gruppo', 'Allenamento: profilo, scheda con foto e indicazioni, seduta con carichi, sensazione e recupero, progressione automatica, pesate e controllo di fine blocco', 'Profilo allenamento: ripetizioni e recupero preferiti', 'Diario: dalla palestra si apre la seduta del giorno', 'Niente avviso per i pagamenti ricorrenti letti dalle notifiche', 'Widget con la nuova palette']],
   ['2026-10-31', ['Tema scuro con la stessa identità del chiaro (numeri con grazie, verde)', 'Portafoglio più semplice: analisi di rischio e geografia a barre, lista di ETF per bilanciare (tocca per il perché)', 'Quanto puoi investire: sempre su tutto lo storico, senza scegliere i mesi', 'Filtri e pulsanti non riportano più la pagina in alto', 'Spese prima nella barra; percentuali delle categorie spiegate']],

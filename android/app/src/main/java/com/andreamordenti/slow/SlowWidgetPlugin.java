@@ -35,6 +35,35 @@ public class SlowWidgetPlugin extends Plugin {
         call.resolve();
     }
 
+    // ---------- Brain: registrazione lunga (servizio in primo piano) ----------
+    private void recCmd(String act) {
+        Intent i = new Intent(getContext(), SlowRecorderService.class).setAction(act);
+        if (act.equals(SlowRecorderService.ACT_START)) androidx.core.content.ContextCompat.startForegroundService(getContext(), i);
+        else getContext().startService(i);
+    }
+    @PluginMethod public void recStart(PluginCall call) {
+        if (SlowRecorderService.state.equals("stopped")) { call.reject("c'è già una registrazione da salvare"); return; }
+        recCmd(SlowRecorderService.ACT_START); call.resolve();
+    }
+    @PluginMethod public void recPause(PluginCall call) { recCmd(SlowRecorderService.ACT_PAUSE); call.resolve(); }
+    @PluginMethod public void recResume(PluginCall call) { recCmd(SlowRecorderService.ACT_RESUME); call.resolve(); }
+    @PluginMethod public void recStop(PluginCall call) { recCmd(SlowRecorderService.ACT_STOP); call.resolve(); }
+    @PluginMethod public void recStatus(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("state", SlowRecorderService.state);
+        r.put("ms", SlowRecorderService.elapsed());
+        JSArray f = new JSArray(); for (String x : SlowRecorderService.files) f.put(x);
+        r.put("files", f);
+        call.resolve(r);
+    }
+    // Dopo che l'app ha copiato l'audio: cancella i file e torna pronta.
+    @PluginMethod public void recClear(PluginCall call) {
+        if (SlowRecorderService.state.equals("rec") || SlowRecorderService.state.equals("paused")) { call.reject("registrazione in corso"); return; }
+        for (String x : SlowRecorderService.files) new java.io.File(x).delete();
+        SlowRecorderService.files.clear(); SlowRecorderService.state = "idle";
+        call.resolve();
+    }
+
     // ---------- Google Drive: permesso sulla cartella privata dell'app ----------
     // Dopo il primo consenso Google restituisce un nuovo token in silenzio, senza schermate.
     static final int REQ_DRIVE_AUTH = 9101;
