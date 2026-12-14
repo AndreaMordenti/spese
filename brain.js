@@ -403,6 +403,7 @@ function viewBrainHome() {
   const ready = DEMO || !!lsGet(BRAIN_DIRS, null), L = brainLive;
   return `
     <div class="row between"><span class="title">Brain</span><div class="row" style="gap:10px"><span id="brain-count" class="small muted">${brainItems.length ? brainItems.length + ' note' : ''}</span>${gearBtn()}</div></div>
+    ${typeof medSeg === 'function' ? medSeg(false) : ''}
     ${ready ? '' : brainSetupCard()}
     <div class="search-box">${svg('search', 18)}<input id="brain-q" type="search" placeholder="Cerca nelle note" value="${esc(brainQ)}" oninput="brainQ=this.value;brainLoadNotes().then(brainDraw)"></div>
     <div class="brain-mics">
@@ -499,8 +500,9 @@ async function brainDelete(id) {
 }
 
 // ---------- Router della scheda ----------
-function viewBrain(args = []) { return args[0] === 'rec' ? viewBrainRec() : args[0] ? viewBrainNote(args[0]) : viewBrainHome(); }
+function viewBrain(args = []) { return args[0] === 'med' ? viewMed(args.slice(1)) : args[0] === 'rec' ? viewBrainRec() : args[0] ? viewBrainNote(args[0]) : viewBrainHome(); }
 viewBrain.after = (args = []) => {
+  if (args[0] === 'med') return viewMed.after(args.slice(1));
   if (args[0] === 'rec') return brainLiveDraw();
   if (args[0]) return viewBrainNote.after(args[0]);
   const b = $('#brain-mic');

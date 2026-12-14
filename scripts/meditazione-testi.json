@@ -1,0 +1,495 @@
+{
+  "comuni": {
+    "arrivo": [
+      "Trova una posizione comoda, con la schiena dritta ma non rigida.",
+      "Chiudi gli occhi, oppure abbassa lo sguardo.",
+      "Fai un respiro più profondo, e lascialo uscire lentamente.",
+      "Lascia che le spalle si ammorbidiscano."
+    ],
+    "arrivo_breve": [
+      "Fermati dove sei, e fai un respiro più profondo.",
+      "Lascia che le spalle si ammorbidiscano."
+    ],
+    "arrivo_sera": [
+      "Sdraiati comodo, con le braccia lungo il corpo.",
+      "Chiudi gli occhi.",
+      "Fai un respiro profondo, e lascialo uscire lentamente.",
+      "Lascia che il corpo si appoggi, senza trattenere niente."
+    ],
+    "chiusura": [
+      "Lascia andare la tecnica, e resta un momento così.",
+      "Nota come stai adesso, senza giudicare.",
+      "Senti il corpo, e i punti in cui tocca la sedia o il pavimento.",
+      "Quando vuoi, apri gli occhi."
+    ],
+    "chiusura_breve": [
+      "Fai un ultimo respiro profondo.",
+      "Quando vuoi, apri gli occhi e torna alla tua giornata."
+    ],
+    "chiusura_sera": [
+      "Non c'è più niente da fare, adesso.",
+      "Lascia che il respiro vada da solo, e lasciati andare al sonno."
+    ],
+    "richiami": [
+      "Se la mente è andata altrove, va bene così. Torna con gentilezza.",
+      "Non c'è niente da ottenere. Solo questo momento.",
+      "Nota dove si trova l'attenzione, adesso.",
+      "Ammorbidisci la fronte, la mandibola, le spalle."
+    ]
+  },
+  "sessioni": {
+    "respiro": {
+      "titolo": "Respiro",
+      "sub": "Appoggiare l'attenzione sul respiro",
+      "guida": [
+        "Oggi l'unico compito è sentire il respiro.",
+        "Non serve cambiarlo. Lascialo com'è.",
+        "Cerca il punto in cui lo senti meglio: le narici, il petto, oppure la pancia.",
+        "Appoggia lì l'attenzione, come una mano su un tavolo.",
+        "Segui un respiro intero, dall'inizio alla fine. Poi il successivo."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "Senti l'aria che entra. E l'aria che esce.",
+        "Un respiro alla volta. Solo questo.",
+        "Se ti sei perso, riparti dal prossimo respiro.",
+        "Nota la piccola pausa alla fine dell'espirazione."
+      ]
+    },
+    "corpo": {
+      "titolo": "Corpo",
+      "sub": "Scansione breve del corpo",
+      "guida": [
+        "Oggi portiamo l'attenzione nel corpo, una zona alla volta.",
+        "Non devi rilassarti per forza. Basta sentire quello che c'è.",
+        "Parti dai piedi. Senti il contatto con il pavimento.",
+        "Sali lentamente lungo le gambe, fino al bacino.",
+        "Poi la pancia, il petto, la schiena. Lascia che il respiro li muova."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "Porta l'attenzione alle mani. Senti il calore, il peso.",
+        "Ora le spalle e il collo. Nota se c'è tensione, senza cambiarla.",
+        "Sali al viso. La mandibola, gli occhi, la fronte.",
+        "Adesso senti tutto il corpo insieme, mentre respira."
+      ]
+    },
+    "tornare": {
+      "titolo": "Tornare",
+      "sub": "Quando la mente vaga, accorgersi e tornare",
+      "guida": [
+        "Oggi alleniamo il gesto più importante: tornare.",
+        "Porta l'attenzione al respiro.",
+        "Prima o poi la mente andrà altrove. Succede a tutti, sempre.",
+        "Il momento in cui te ne accorgi non è un errore. È l'esercizio.",
+        "Ogni volta che torni, stai allenando l'attenzione."
+      ],
+      "breve": [0, 3],
+      "richiami": [
+        "Dov'è la mente, adesso? Se è altrove, torna al respiro.",
+        "Accorgersi è già tornare.",
+        "Non serve rimproverarti. Riparti e basta.",
+        "Anche cento volte. Ogni ritorno conta."
+      ]
+    },
+    "lasciare": {
+      "titolo": "Lasciar essere",
+      "sub": "Fare spazio a quello che c'è",
+      "guida": [
+        "Oggi non proviamo a cambiare niente.",
+        "Resta con il respiro, e nota cosa c'è adesso: sensazioni, pensieri, umore.",
+        "Qualunque cosa trovi, lasciale un po' di spazio.",
+        "Puoi dirti, in silenzio: va bene così, per ora.",
+        "Accettare non vuol dire che ti piaccia. Vuol dire smettere di lottare, per qualche minuto."
+      ],
+      "breve": [0, 3],
+      "richiami": [
+        "Se c'è fastidio, lascia che ci sia. Respiraci intorno.",
+        "Non devi sistemare niente, adesso.",
+        "Nota la voglia di cambiare le cose. Lascia stare anche quella.",
+        "Va bene così, per ora."
+      ]
+    },
+    "nome": {
+      "titolo": "Dare un nome",
+      "sub": "Etichettare quello che distrae",
+      "guida": [
+        "Oggi diamo un nome a quello che ci distrae.",
+        "Resta con il respiro.",
+        "Quando arriva qualcosa, chiamalo con una parola sola: pensiero, suono, sensazione.",
+        "Dillo piano, dentro di te, senza entrare nella storia.",
+        "Poi torna al respiro."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "Cosa c'è adesso? Dagli un nome, e lascialo andare.",
+        "Pensiero. Suono. Sensazione. Una parola basta.",
+        "Se ti ritrovi dentro un ragionamento, chiamalo: pensare. E torna.",
+        "Il nome crea un po' di distanza. Usala per tornare al respiro."
+      ]
+    },
+    "suoni": {
+      "titolo": "Suoni",
+      "sub": "Un'ancora fuori dal corpo",
+      "guida": [
+        "Oggi l'attenzione si appoggia sui suoni.",
+        "Lascia che i suoni arrivino a te, senza andarli a cercare.",
+        "Suoni vicini. Suoni lontani.",
+        "Non serve riconoscerli o giudicarli. Ascolta il suono, non il suo nome.",
+        "Nota anche il silenzio fra un suono e l'altro."
+      ],
+      "breve": [0, 1],
+      "richiami": [
+        "Qual è il suono più lontano che riesci a sentire?",
+        "Lascia che i suoni vadano e vengano.",
+        "Se arriva un pensiero, trattalo come un altro suono che passa.",
+        "Ascolta tutto insieme, come un paesaggio."
+      ]
+    },
+    "pensieri": {
+      "titolo": "Pensieri come eventi",
+      "sub": "Guardare i pensieri passare",
+      "guida": [
+        "Oggi guardiamo i pensieri, invece di seguirli.",
+        "Parti dal respiro, per qualche momento.",
+        "Poi nota i pensieri che arrivano, come nuvole che attraversano il cielo.",
+        "Non devi fermarli, e non devi crederci. Guardali passare.",
+        "Un pensiero è un evento nella mente. Arriva, resta un po', e se ne va."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "C'è un pensiero, adesso? Guardalo, senza salirci sopra.",
+        "Se ti ha portato via, torna al respiro e ricomincia a guardare.",
+        "I pensieri non sono ordini. Sono solo pensieri.",
+        "Nota lo spazio tra un pensiero e l'altro."
+      ]
+    },
+    "aperta": {
+      "titolo": "Consapevolezza aperta",
+      "sub": "Nessun oggetto fisso",
+      "guida": [
+        "Oggi non scegliamo un punto su cui stare.",
+        "Parti dal respiro, per stabilizzarti.",
+        "Poi allarga l'attenzione: corpo, suoni, pensieri, tutto insieme.",
+        "Lascia che le cose arrivino e passino, senza seguirne nessuna.",
+        "Sei quello che osserva, non quello che viene osservato."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "Cosa c'è in primo piano, adesso? Notalo, e lascialo andare.",
+        "Se ti senti perso, torna al respiro per qualche momento. Poi riapri.",
+        "Resta largo, come una stanza con le finestre aperte.",
+        "Non serve fare niente. Solo accorgersi."
+      ]
+    },
+    "gentilezza": {
+      "titolo": "Gentilezza verso di te",
+      "sub": "Parlarti come a un amico",
+      "guida": [
+        "Oggi alleniamo la gentilezza, partendo da te.",
+        "Porta una mano sul petto, se ti va.",
+        "Ripeti dentro di te, lentamente: che io possa stare bene.",
+        "Che io possa essere in pace.",
+        "Non serve sentire qualcosa di speciale. Basta l'intenzione."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "Che io possa stare bene.",
+        "Che io possa essere gentile con me stesso.",
+        "Se arriva una critica, notala. E torna alle frasi.",
+        "Parlati come parleresti a un amico."
+      ]
+    },
+    "solo": {
+      "titolo": "Da solo",
+      "sub": "Più silenzio, guidi tu",
+      "guida": [
+        "Oggi guidi tu.",
+        "Scegli un'ancora: il respiro, il corpo, oppure i suoni.",
+        "Io resto in silenzio per quasi tutto il tempo.",
+        "Quando ti accorgi di esserti perso, sai già cosa fare: torna."
+      ],
+      "breve": [0, 1],
+      "richiami": [
+        "Sono qui. Continua pure.",
+        "Dov'è l'attenzione, adesso?"
+      ],
+      "rado": true
+    },
+    "lento": {
+      "titolo": "Respiro lento",
+      "sub": "Allungare l'espirazione per calmare il corpo",
+      "guida": [
+        "Oggi rallentiamo il respiro, per calmare il corpo.",
+        "Inspira dal naso, contando fino a quattro.",
+        "Espira lentamente, contando fino a sei.",
+        "Non forzare. Se ti manca l'aria, accorcia un po'.",
+        "Continua così, con un ritmo morbido e regolare."
+      ],
+      "breve": [0, 1, 2],
+      "richiami": [
+        "Inspira, due, tre, quattro. Espira, due, tre, quattro, cinque, sei.",
+        "Lascia che l'espirazione sia lunga e morbida.",
+        "Senti il corpo che rallenta insieme al respiro.",
+        "Ancora qualche respiro lento. Poi lascialo tornare naturale."
+      ]
+    },
+    "rilascio": {
+      "titolo": "Rilascio del corpo",
+      "sub": "Sciogliere la tensione, zona per zona",
+      "guida": [
+        "Oggi cerchiamo la tensione nel corpo, e la lasciamo andare.",
+        "Porta l'attenzione alle spalle. Inspirando, sollevale un poco.",
+        "Espirando, lasciale cadere.",
+        "Ora le mani. Stringi i pugni, piano. E apri.",
+        "Passa al viso. Stringi gli occhi e la mandibola. E rilascia."
+      ],
+      "breve": [0, 1, 2],
+      "richiami": [
+        "Cerca un punto ancora teso. Espirando, lascialo ammorbidire.",
+        "Senti la differenza fra tensione e rilascio.",
+        "Lascia pesare le braccia e le gambe.",
+        "A ogni espirazione, un po' più morbido."
+      ]
+    },
+    "scansione_sera": {
+      "titolo": "Scansione da sdraiato",
+      "sub": "Spegnere il corpo, dai piedi alla testa",
+      "sera": true,
+      "guida": [
+        "Stasera attraversiamo il corpo, e lo lasciamo riposare.",
+        "Porta l'attenzione ai piedi. Lasciali pesanti.",
+        "Sali alle gambe. Lascia che affondino nel materasso.",
+        "Il bacino, la schiena. Senti il letto che ti sostiene.",
+        "La pancia e il petto si muovono da soli, con il respiro."
+      ],
+      "breve": [0, 1],
+      "richiami": [
+        "Le braccia e le mani, pesanti e calde.",
+        "Il collo, la mandibola, gli occhi. Lascia andare.",
+        "Tutto il corpo è appoggiato. Non deve fare niente.",
+        "Se arriva un pensiero, lascialo per domani."
+      ]
+    },
+    "espiro": {
+      "titolo": "Espirazione lunga",
+      "sub": "Un respiro che prepara al sonno",
+      "sera": true,
+      "guida": [
+        "Stasera usiamo il respiro per rallentare.",
+        "Inspira dal naso, senza sforzo.",
+        "Espira più a lungo di quanto hai inspirato, come un sospiro silenzioso.",
+        "A ogni espirazione, il corpo si fa un po' più pesante.",
+        "Non contare. Segui solo la lunghezza dell'aria che esce."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "Espira lentamente, fino in fondo.",
+        "Lascia che il respiro diventi più piccolo, più tranquillo.",
+        "Più pesante. Più lento.",
+        "Adesso lascia andare anche il respiro. Fa da solo."
+      ]
+    },
+    "giornata": {
+      "titolo": "Lasciar andare la giornata",
+      "sub": "Chiudere quello che è rimasto aperto",
+      "sera": true,
+      "guida": [
+        "Stasera chiudiamo la giornata.",
+        "Ripensa a com'è andata, senza giudicare. Come guardare un film.",
+        "Se qualcosa è rimasto in sospeso, notalo. Domani sarà ancora lì.",
+        "Per stanotte non c'è niente da risolvere.",
+        "A ogni espirazione, lascia andare un pezzo della giornata."
+      ],
+      "breve": [0, 3],
+      "richiami": [
+        "Quello che non è finito oggi può aspettare.",
+        "Trova una cosa di oggi che è andata bene, anche piccola.",
+        "Lascia andare i programmi per domani.",
+        "La giornata è finita. Puoi riposare."
+      ]
+    },
+    "luogo": {
+      "titolo": "Un luogo tranquillo",
+      "sub": "Visualizzazione per addormentarsi",
+      "sera": true,
+      "guida": [
+        "Stasera andiamo in un posto tranquillo.",
+        "Immagina un luogo in cui ti senti al sicuro. Vero o inventato.",
+        "Guardati intorno. Cosa vedi? Che luce c'è?",
+        "Ascolta i suoni di quel posto.",
+        "Senti l'aria sulla pelle, la temperatura."
+      ],
+      "breve": [0, 1],
+      "richiami": [
+        "Resta lì. Non c'è nessuna fretta.",
+        "Nota un dettaglio che non avevi visto.",
+        "Lascia che quel posto diventi più calmo, più buio.",
+        "Puoi restare qui finché arriva il sonno."
+      ]
+    },
+    "contare": {
+      "titolo": "Contare i respiri",
+      "sub": "Un filo semplice per restare presenti",
+      "guida": [
+        "Oggi contiamo i respiri, per tenere ferma l'attenzione.",
+        "Ogni volta che l'aria esce, conta. Uno.",
+        "Poi due. E così fino a dieci.",
+        "Arrivato a dieci, ricomincia da uno.",
+        "Se perdi il conto, non importa. Riparti da uno."
+      ],
+      "breve": [0, 1, 4],
+      "richiami": [
+        "A che numero sei? Se non lo sai, riparti da uno.",
+        "Senti il respiro intero, non solo il numero.",
+        "Se sei andato oltre dieci, sorridi e ricomincia.",
+        "Ancora un giro, da uno a dieci."
+      ]
+    },
+    "oggetto": {
+      "titolo": "Un solo oggetto",
+      "sub": "Stringere il fuoco dell'attenzione",
+      "guida": [
+        "Oggi stringiamo l'attenzione su un punto solo.",
+        "Scegli il punto preciso in cui l'aria tocca le narici.",
+        "Resta lì, come se guardassi una cosa molto piccola.",
+        "Tutto il resto può restare sullo sfondo.",
+        "Quando l'attenzione si allarga, stringila di nuovo, con calma."
+      ],
+      "breve": [0, 1],
+      "richiami": [
+        "Torna a quel punto. Solo lì.",
+        "Senti l'aria fresca che entra, e più tiepida che esce.",
+        "Lo sfondo c'è, ma non ti serve adesso.",
+        "Stringi il fuoco ancora un po'."
+      ]
+    },
+    "assaporare": {
+      "titolo": "Assaporare",
+      "sub": "Restare su una cosa bella",
+      "guida": [
+        "Oggi ci fermiamo su una cosa bella.",
+        "Pensa a un momento recente che ti ha fatto stare bene, anche piccolo.",
+        "Rivedilo con calma. Dov'eri? Chi c'era?",
+        "Nota cosa senti nel corpo mentre lo ricordi.",
+        "Resta con quella sensazione, senza fretta di passare oltre."
+      ],
+      "breve": [0, 1],
+      "richiami": [
+        "Lascia che la sensazione si allarghi un po'.",
+        "Se la mente passa ai problemi, torna a quel momento.",
+        "Cerca un dettaglio in più: un colore, una voce, un sapore.",
+        "Le cose belle durano poco se non ci fermiamo. Fermati ancora."
+      ]
+    },
+    "altri": {
+      "titolo": "Gentilezza verso gli altri",
+      "sub": "Allargare il cerchio",
+      "guida": [
+        "Oggi portiamo la gentilezza verso gli altri.",
+        "Pensa a una persona a cui vuoi bene. Immaginala davanti a te.",
+        "Ripeti dentro di te: che tu possa stare bene.",
+        "Che tu possa essere in pace.",
+        "Ora pensa a una persona che conosci appena. Rivolgi le stesse frasi a lei."
+      ],
+      "breve": [0, 1, 2],
+      "richiami": [
+        "Che tu possa stare bene.",
+        "Pensa a qualcuno con cui è difficile. Solo se te la senti.",
+        "Anche quella persona vuole stare bene, come te.",
+        "Allarga il cerchio: tutti quelli che incontrerai oggi."
+      ]
+    },
+    "emozioni": {
+      "titolo": "Emozioni nel corpo",
+      "sub": "Sentire un'emozione senza la sua storia",
+      "guida": [
+        "Oggi cerchiamo le emozioni nel corpo.",
+        "Chiediti: come sto, adesso? Lascia arrivare la risposta.",
+        "Cerca dove si sente nel corpo: petto, gola, pancia.",
+        "Com'è quella sensazione? Stretta, pesante, calda?",
+        "Lascia stare il perché. Resta con la sensazione."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "La sensazione cambia? Si sposta, cresce, si scioglie?",
+        "Respira verso quel punto.",
+        "Se diventa troppo, torna al respiro per un momento.",
+        "Un'emozione è un'onda. Sale, e poi scende."
+      ]
+    },
+    "pausa3": {
+      "titolo": "Pausa di 3 minuti",
+      "sub": "Fermarsi a metà giornata",
+      "minuti": 3,
+      "arrivo": "arrivo_breve",
+      "chiusura": "chiusura_breve",
+      "guida": [
+        "Per tre minuti, non devi fare niente.",
+        "Nota come stai, adesso. Pensieri, umore, corpo.",
+        "Ora porta tutta l'attenzione al respiro."
+      ],
+      "breve": [0, 1, 2],
+      "richiami": [
+        "Segui il respiro, uno alla volta.",
+        "Ora allarga l'attenzione a tutto il corpo."
+      ]
+    },
+    "riunione": {
+      "titolo": "Prima di una riunione",
+      "sub": "Arrivare lucidi",
+      "minuti": 3,
+      "arrivo": "arrivo_breve",
+      "chiusura": "chiusura_breve",
+      "guida": [
+        "Prenditi un momento prima di entrare.",
+        "Senti i piedi sul pavimento.",
+        "Fai tre respiri lenti, con l'espirazione lunga.",
+        "Chiediti: qual è la cosa più importante, in questa riunione?"
+      ],
+      "breve": [0, 1, 2, 3],
+      "richiami": [
+        "Lascia andare quello che stavi facendo prima.",
+        "Scegli come vuoi stare lì dentro: calmo, attento."
+      ]
+    },
+    "dormire": {
+      "titolo": "Prima di dormire",
+      "sub": "Scivolare nel sonno",
+      "sera": true,
+      "minuti": 10,
+      "guida": [
+        "È ora di lasciare andare la giornata.",
+        "Senti il peso del corpo sul materasso.",
+        "A ogni espirazione, lasciati affondare un po' di più.",
+        "Non devi addormentarti. Devi solo riposare."
+      ],
+      "breve": [0, 2],
+      "richiami": [
+        "I piedi, le gambe, pesanti.",
+        "La schiena, le braccia, pesanti.",
+        "Il viso si distende.",
+        "Se arriva un pensiero, lascialo per domani."
+      ]
+    },
+    "difficile": {
+      "titolo": "Momento difficile",
+      "sub": "Quando qualcosa pesa",
+      "minuti": 5,
+      "guida": [
+        "Qualcosa pesa, adesso. Va bene fermarsi.",
+        "Senti i piedi per terra, e il corpo sostenuto.",
+        "Fai un'espirazione lunga, come un sospiro.",
+        "Dai un nome a quello che senti: paura, rabbia, tristezza.",
+        "Cerca dove si sente nel corpo, e respira verso quel punto."
+      ],
+      "breve": [0, 1, 2, 3],
+      "richiami": [
+        "È un momento difficile. Capita a tutti.",
+        "Non devi risolverlo adesso. Devi solo attraversarlo.",
+        "Un'altra espirazione lunga.",
+        "Chiediti: di cosa ho bisogno, adesso?"
+      ]
+    }
+  }
+}
